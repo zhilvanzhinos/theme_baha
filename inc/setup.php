@@ -203,3 +203,32 @@ function baha_header_menu_items( $items, $args ) {
 	);
 }
 add_filter( 'wp_nav_menu_objects', 'baha_header_menu_items', 10, 2 );
+
+function baha_product_child_categories() {
+	if ( ! is_product_category() || 'products' !== woocommerce_get_loop_display_mode() ) {
+		return;
+	}
+	$children = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'parent'     => get_queried_object_id(),
+			'hide_empty' => false,
+		)
+	);
+	if ( ! $children || is_wp_error( $children ) ) {
+		return;
+	}
+	?>
+	<nav class="baha-child-categories" aria-label="<?php esc_attr_e( 'زیرمجموعه‌ها', 'theme_baha' ); ?>">
+		<ul>
+			<?php foreach ( $children as $child ) : ?>
+				<?php $url = get_term_link( $child ); ?>
+				<?php if ( ! is_wp_error( $url ) ) : ?>
+					<li><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $child->name ); ?></a></li>
+				<?php endif; ?>
+			<?php endforeach; ?>
+		</ul>
+	</nav>
+	<?php
+}
+add_action( 'woocommerce_archive_description', 'baha_product_child_categories', 20 );
