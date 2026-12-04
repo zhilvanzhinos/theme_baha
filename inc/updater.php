@@ -81,7 +81,7 @@ function baha_update_from_github() {
 
 	$theme = wp_get_theme( BAHA_THEME_SLUG );
 	if ( ! $theme->exists() || BAHA_THEME_SLUG !== get_template() ) {
-		return new WP_Error( 'baha_wrong_theme', __( 'قالب باها باید در پوشهٔ theme_baha نصب و فعال باشد.', 'theme_baha' ) );
+		return new WP_Error( 'baha_wrong_theme', __( 'قالب بها باید در پوشهٔ theme_baha نصب و فعال باشد.', 'theme_baha' ) );
 	}
 
 	$response = wp_safe_remote_get(

@@ -1,17 +1,7 @@
 <?php
 /** Show actual top-level WooCommerce categories, ordered as in the catalog. */
-$uncategorized = (int) get_option( 'default_product_cat' );
-$categories = get_terms(
-	array(
-		'taxonomy'   => 'product_cat',
-		'parent'     => 0,
-		'hide_empty' => true,
-		'exclude'    => $uncategorized ? array( $uncategorized ) : array(),
-		'number'     => 6,
-		'orderby'    => 'menu_order',
-	)
-);
-if ( is_wp_error( $categories ) || ! $categories ) {
+$categories = baha_catalog_categories();
+if ( ! $categories ) {
 	return;
 }
 $heading_id = wp_unique_id( 'baha-category-title-' );

@@ -65,7 +65,7 @@ require '/var/www/html/wp-load.php';
 require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 if ( ! is_blog_installed() ) {
-    wp_install( 'باها', 'baha-admin', 'admin@example.test', false, '', getenv( 'BAHA_STAGING_PASSWORD' ) );
+    wp_install( 'فروشگاه پارچه و پوشاک', 'baha-admin', 'admin@example.test', false, '', getenv( 'BAHA_STAGING_PASSWORD' ) );
     update_option( 'blogdescription', '' );
 }
 update_option( 'siteurl', $url );

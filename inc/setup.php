@@ -69,7 +69,7 @@ function baha_home_meta_description() {
 	$page = is_page() ? get_queried_object() : null;
 	$description = $page instanceof WP_Post ? $page->post_excerpt : '';
 	if ( '' === trim( $description ) ) {
-		$description = __( 'فروشگاه باها برای خرید پارچهٔ مجلسی، حریر، روسری، گن فرم‌دهندهٔ باسن و هیپ‌دیپ و پوشاک بچه‌گانه.', 'theme_baha' );
+		$description = __( 'فروشگاه اینترنتی پارچهٔ مجلسی، حریر، روسری، گن فرم‌دهندهٔ باسن و هیپ‌دیپ و پوشاک بچه‌گانه.', 'theme_baha' );
 	}
 
 	$description = trim( wp_strip_all_tags( (string) apply_filters( 'baha_home_meta_description', $description ), true ) );
@@ -101,3 +101,52 @@ function baha_shop_add_to_cart_description( $text, $product ) {
 	return $text;
 }
 add_filter( 'woocommerce_product_add_to_cart_description', 'baha_shop_add_to_cart_description', 10, 2 );
+
+/** Actual top-level WooCommerce categories used for navigation. */
+function baha_catalog_categories() {
+	if ( ! taxonomy_exists( 'product_cat' ) ) {
+		return array();
+	}
+	$default = (int) get_option( 'default_product_cat' );
+	$terms   = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'parent'     => 0,
+			'hide_empty' => true,
+			'exclude'    => $default ? array( $default ) : array(),
+			'number'     => 6,
+			'orderby'    => 'menu_order',
+		)
+	);
+	return is_wp_error( $terms ) ? array() : $terms;
+}
+
+function baha_footer_widgets() {
+	$areas = array(
+		'baha-footer-contact'    => __( 'پابرگ · نوار تماس و شبکه‌های اجتماعی', 'theme_baha' ),
+		'baha-footer-links'      => __( 'پابرگ · دسترسی سریع', 'theme_baha' ),
+		'baha-footer-categories' => __( 'پابرگ · دسته‌بندی‌ها', 'theme_baha' ),
+		'baha-footer-help'       => __( 'پابرگ · خدمات مشتریان', 'theme_baha' ),
+	);
+
+	foreach ( $areas as $id => $name ) {
+		register_sidebar(
+			array(
+				'id'            => $id,
+				'name'          => $name,
+				'before_widget' => '<div id="%1$s" class="footer-widget %2$s">',
+				'after_widget'  => '</div>',
+				'before_title'  => '<h2 class="footer-widget-title">',
+				'after_title'   => '</h2>',
+			)
+		);
+	}
+}
+add_action( 'widgets_init', 'baha_footer_widgets' );
+
+function baha_latest_posts_shortcode() {
+	ob_start();
+	get_template_part( 'template-parts/latest-posts' );
+	return ob_get_clean();
+}
+add_shortcode( 'baha_latest_posts', 'baha_latest_posts_shortcode' );

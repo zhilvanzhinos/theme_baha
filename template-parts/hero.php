@@ -1,12 +1,12 @@
 <section class="home-hero" aria-labelledby="hero-title">
 	<div class="home-hero-content">
-		<p class="hero-kicker"><?php esc_html_e( 'فروشگاه پارچه و پوشاک باها', 'theme_baha' ); ?></p>
+		<p class="hero-kicker"><?php esc_html_e( 'فروشگاه پارچه و پوشاک', 'theme_baha' ); ?></p>
 		<h1 id="hero-title"><?php esc_html_e( 'از انتخاب پارچه تا لباس آماده', 'theme_baha' ); ?></h1>
-		<p class="hero-description"><?php esc_html_e( 'پارچهٔ مجلسی و حریر، روسری، گن‌های فرم‌دهندهٔ باسن و هیپ‌دیپ و پوشاک بچه‌گانه را در باها پیدا کنید.', 'theme_baha' ); ?></p>
+		<p class="hero-description"><?php esc_html_e( 'پارچهٔ مجلسی و حریر، روسری، گن‌های فرم‌دهندهٔ باسن و هیپ‌دیپ و پوشاک بچه‌گانه را در فروشگاه پیدا کنید.', 'theme_baha' ); ?></p>
 		<?php if ( function_exists( 'wc_get_page_permalink' ) ) : ?>
 			<div class="hero-actions">
 				<a class="home-pill home-pill-primary" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'مشاهدهٔ فروشگاه', 'theme_baha' ); ?> <span aria-hidden="true">←</span></a>
-				<a class="home-pill home-pill-secondary" href="#latest-products"><?php esc_html_e( 'تازه‌های باها', 'theme_baha' ); ?></a>
+				<a class="home-pill home-pill-secondary" href="#latest-products"><?php esc_html_e( 'تازه‌های فروشگاه', 'theme_baha' ); ?></a>
 			</div>
 		<?php endif; ?>
 	</div>

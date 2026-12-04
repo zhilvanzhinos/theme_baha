@@ -1,5 +1,5 @@
 {
-  "title": "باها · صفحهٔ نخست پارچه و پوشاک",
+  "title": "بها · صفحهٔ نخست پارچه و پوشاک",
   "type": "page",
   "version": "0.4",
   "page_settings": [],
@@ -104,7 +104,7 @@
               "elType": "widget",
               "isInner": false,
               "settings": {
-                "title": "فروشگاه پارچه و پوشاک باها",
+                "title": "فروشگاه پارچه و پوشاک",
                 "header_size": "p",
                 "title_color": "#6d3b70",
                 "typography_typography": "custom",
@@ -154,7 +154,7 @@
               "elType": "widget",
               "isInner": false,
               "settings": {
-                "editor": "<p>پارچهٔ مجلسی و حریر، روسری، گن‌های فرم‌دهندهٔ باسن و هیپ‌دیپ و پوشاک بچه‌گانه را در باها پیدا کنید.</p>",
+                "editor": "<p>پارچهٔ مجلسی و حریر، روسری، گن‌های فرم‌دهندهٔ باسن و هیپ‌دیپ و پوشاک بچه‌گانه را در فروشگاه پیدا کنید.</p>",
                 "text_color": "#64596e",
                 "typography_typography": "custom",
                 "typography_font_size": {
@@ -229,7 +229,7 @@
                   "elType": "widget",
                   "isInner": false,
                   "settings": {
-                    "text": "تازه‌های باها",
+                    "text": "تازه‌های فروشگاه",
                     "link": {
                       "url": "#latest-products"
                     },
@@ -372,7 +372,7 @@
           "elType": "widget",
           "isInner": false,
           "settings": {
-            "title": "تازه‌های باها",
+            "title": "تازه‌های فروشگاه",
             "header_size": "h2",
             "title_color": "#292136",
             "typography_typography": "custom",
@@ -410,6 +410,16 @@
           "widgetType": "woocommerce-products"
         }
       ]
+    },
+    {
+      "id": "ba0a105",
+      "elType": "widget",
+      "isInner": false,
+      "settings": {
+        "shortcode": "[baha_latest_posts]"
+      },
+      "elements": [],
+      "widgetType": "shortcode"
     }
   ]
 }

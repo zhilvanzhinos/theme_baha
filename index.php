@@ -3,6 +3,8 @@
 	<?php if ( is_archive() ) : ?>
 		<?php the_archive_title( '<h1>', '</h1>' ); ?>
 		<?php the_archive_description(); ?>
+	<?php elseif ( is_home() && get_option( 'page_for_posts' ) && have_posts() ) : ?>
+		<h1><?php echo esc_html( get_the_title( (int) get_option( 'page_for_posts' ) ) ); ?></h1>
 	<?php elseif ( is_search() ) : ?>
 		<h1><?php printf( esc_html__( 'نتایج جست‌وجو برای %s', 'theme_baha' ), esc_html( get_search_query( false ) ) ); ?></h1>
 	<?php endif; ?>
