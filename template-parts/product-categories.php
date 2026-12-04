@@ -6,7 +6,7 @@ if ( ! $categories ) {
 }
 $heading_id = wp_unique_id( 'baha-category-title-' );
 ?>
-<section class="home-categories" aria-labelledby="<?php echo esc_attr( $heading_id ); ?>">
+<section id="product-categories" class="home-categories" aria-labelledby="<?php echo esc_attr( $heading_id ); ?>">
 	<h2 id="<?php echo esc_attr( $heading_id ); ?>" class="home-section-title"><?php esc_html_e( 'خرید بر اساس دسته‌بندی', 'theme_baha' ); ?></h2>
 	<ul class="category-grid">
 		<?php foreach ( $categories as $category ) : ?>
