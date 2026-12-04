@@ -150,3 +150,26 @@ function baha_latest_posts_shortcode() {
 	return ob_get_clean();
 }
 add_shortcode( 'baha_latest_posts', 'baha_latest_posts_shortcode' );
+
+function baha_is_offer_catalog() {
+	return function_exists( 'is_shop' ) && is_shop() && '1' === ( $_GET['baha_offers'] ?? '' );
+}
+
+function baha_filter_offer_catalog( $query ) {
+	if ( ! baha_is_offer_catalog() ) {
+		return;
+	}
+
+	$on_sale = wc_get_product_ids_on_sale();
+	$include = (array) $query->get( 'post__in', array() );
+	if ( $include ) {
+		$on_sale = array_intersect( $include, $on_sale );
+	}
+	$query->set( 'post__in', $on_sale ? array_values( $on_sale ) : array( 0 ) );
+}
+add_action( 'woocommerce_product_query', 'baha_filter_offer_catalog' );
+
+function baha_offer_catalog_title( $title ) {
+	return baha_is_offer_catalog() ? __( 'پیشنهاد ویژه', 'theme_baha' ) : $title;
+}
+add_filter( 'woocommerce_page_title', 'baha_offer_catalog_title' );

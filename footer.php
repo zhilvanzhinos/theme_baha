@@ -71,6 +71,7 @@ $privacy    = get_privacy_policy_url();
 		<?php endif; ?>
 	</div>
 </footer>
+<?php get_template_part( 'template-parts/mobile-nav' ); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

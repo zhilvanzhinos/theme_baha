@@ -2,7 +2,7 @@
 Theme Name: بها
 Theme URI: https://github.com/zhilvanzhinos/theme_baha
 Description: قالب فارسی فروشگاه پوشاک با پشتیبانی از WooCommerce
-Version: 1.0.5
+Version: 1.0.6
 Requires at least: 6.6
 Requires PHP: 7.4
 Text Domain: theme_baha
@@ -77,3 +77,48 @@ img { max-width: 100%; height: auto; }
 .footer-column > ul { list-style: none; margin: 0; padding: 0; }
 .footer-column > ul li + li { margin-top: .35rem; }
 .footer-column > ul li::before { content: ''; display: inline-block; width: .3rem; height: .3rem; margin-inline-end: .55rem; border-radius: 50%; background: #95678f; vertical-align: middle; }
+
+.baha-mobile-nav { display: none; }
+@media (max-width: 46rem) {
+    body:has(.baha-mobile-nav) {
+        padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .baha-mobile-nav {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 20;
+        display: block;
+        padding: .3rem .5rem calc(.3rem + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid #e8dee9;
+        background: #fff;
+        box-shadow: 0 -.3rem 1rem #39213a0c;
+        color: #4e3a51;
+    }
+    .baha-mobile-nav ul {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .baha-mobile-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: .22rem;
+        min-height: 3.45rem;
+        padding: .3rem .12rem;
+        border-radius: .7rem;
+        text-align: center;
+        text-decoration: none;
+        font-size: clamp(.68rem, 3vw, .82rem);
+        line-height: 1.35;
+    }
+    .baha-mobile-nav a[aria-current="page"] {
+        background: #f3eaf5;
+        color: #593468;
+        font-weight: 750;
+    }
+    .baha-mobile-nav a:focus-visible { outline-offset: -2px; }
+}
