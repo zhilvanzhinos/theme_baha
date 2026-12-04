@@ -214,6 +214,10 @@ body.home {
 .baha-elementor .baha-el-categories .woocommerce-loop-category__title { text-align: center; }
 .home-tools button svg { display: block; }
 .baha-home .woocommerce ul.products li.product a img { object-position: center; }
-@media (min-width: 61rem) {
-    .baha-elementor .baha-el-categories ul.products { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 70rem) {
+    .home-collection .woocommerce ul.products,
+    .baha-elementor .baha-el-categories ul.products,
+    .baha-elementor .baha-el-products ul.products {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
 }
