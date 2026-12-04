@@ -14,20 +14,6 @@ $categories = get_terms(
 if ( is_wp_error( $categories ) || ! $categories ) {
 	return;
 }
-$icons = array(
-	'evening'          => 'evening',
-	'پارچه مجلسی'      => 'evening',
-	'پارچهٔ مجلسی'     => 'evening',
-	'chiffon'          => 'chiffon',
-	'حریر'             => 'chiffon',
-	'scarf'            => 'scarf',
-	'روسری'            => 'scarf',
-	'shapewear'        => 'shapewear',
-	'گن فرم‌دهنده باسن و هیپ‌دیپ' => 'shapewear',
-	'گن فرم‌دهندهٔ باسن و هیپ‌دیپ' => 'shapewear',
-	'kids'             => 'kids',
-	'لباس بچه‌گانه'    => 'kids',
-);
 $heading_id = wp_unique_id( 'baha-category-title-' );
 ?>
 <section class="home-categories" aria-labelledby="<?php echo esc_attr( $heading_id ); ?>">
@@ -39,11 +25,13 @@ $heading_id = wp_unique_id( 'baha-category-title-' );
 			if ( is_wp_error( $link ) ) {
 				continue;
 			}
-			$icon = $icons[ urldecode( $category->slug ) ] ?? $icons[ $category->name ] ?? 'default';
+			$thumbnail_id = (int) get_term_meta( $category->term_id, 'thumbnail_id', true );
 			?>
 			<li>
 				<a class="category-card" href="<?php echo esc_url( $link ); ?>">
-					<img class="category-icon" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/categories/' . $icon . '.svg' ) ); ?>" width="64" height="64" alt="">
+					<?php if ( $thumbnail_id ) : ?>
+						<?php echo wp_get_attachment_image( $thumbnail_id, 'thumbnail', false, array( 'class' => 'category-image', 'alt' => '', 'loading' => 'lazy', 'sizes' => '76px' ) ); ?>
+					<?php endif; ?>
 					<span><?php echo esc_html( $category->name ); ?></span>
 				</a>
 			</li>

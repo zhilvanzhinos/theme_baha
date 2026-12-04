@@ -151,16 +151,23 @@ body.home {
     min-height: clamp(8rem, 12vw, 10.5rem);
     padding: .8rem .65rem;
     border-radius: 1.1rem;
-    background: #e4f2fb;
+    background: #f5eef3;
     color: var(--home-ink);
     font-weight: 720;
     line-height: 1.5;
     text-align: center;
     text-decoration: none;
 }
-.category-grid li:nth-child(even) .category-card { background: #fae3ee; }
+.category-grid li:nth-child(even) .category-card { background: #f1eef5; }
 .category-card:hover { text-decoration: underline; }
-.category-card .category-icon { display: block; width: clamp(2.75rem, 5vw, 4rem); height: auto; }
+.category-card .category-image {
+    display: block;
+    width: clamp(3.55rem, 6vw, 4.75rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: .75rem;
+}
 .collection-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; }
 .collection-heading a { color: var(--home-purple); font-weight: 700; }
 .baha-home .woocommerce ul.products {
