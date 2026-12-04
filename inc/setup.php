@@ -27,6 +27,9 @@ function baha_styles() {
 	if ( is_front_page() ) {
 		wp_enqueue_style( 'baha-home', get_theme_file_uri( 'assets/css/home.css' ), array( 'baha' ), $version );
 	}
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		wp_enqueue_style( 'baha-product', get_theme_file_uri( 'assets/css/product.css' ), array( 'baha' ), $version );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'baha_styles' );
 
@@ -40,6 +43,10 @@ function baha_woocommerce_layout() {
 add_action( 'after_setup_theme', 'baha_woocommerce_layout', 20 );
 
 function baha_woocommerce_open() {
+	if ( is_product() ) {
+		echo '<main id="content" class="site-content baha-single-product" dir="rtl">';
+		return;
+	}
 	echo '<main id="content" class="site-content">';
 }
 
@@ -81,6 +88,9 @@ add_action( 'wp_head', 'baha_home_meta_description' );
 
 /** Localize purchase buttons while preserving links to product options or external shops. */
 function baha_shop_add_to_cart_text( $text, $product ) {
+	if ( $product->is_type( 'variable' ) && $product->is_purchasable() && $product->is_in_stock() ) {
+		return __( 'انتخاب گزینه‌ها', 'theme_baha' );
+	}
 	if ( $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ) {
 		return __( 'افزودن به سبد خرید', 'theme_baha' );
 	}
@@ -121,7 +131,7 @@ function baha_catalog_categories() {
 	return is_wp_error( $terms ) ? array() : $terms;
 }
 
-function baha_footer_widgets() {
+function baha_register_widget_areas() {
 	$areas = array(
 		'baha-footer-contact'    => __( 'پابرگ · نوار تماس و شبکه‌های اجتماعی', 'theme_baha' ),
 		'baha-footer-about'      => __( 'پابرگ · معرفی فروشگاه (راست)', 'theme_baha' ),
@@ -129,6 +139,7 @@ function baha_footer_widgets() {
 		'baha-footer-categories' => __( 'پابرگ · دسته‌بندی‌ها', 'theme_baha' ),
 		'baha-footer-help'       => __( 'پابرگ · خدمات مشتریان', 'theme_baha' ),
 		'baha-footer-licenses'  => __( 'پابرگ · مجوزها (چپ)', 'theme_baha' ),
+		'baha-product-services' => __( 'صفحهٔ محصول · خدمات فروشگاه', 'theme_baha' ),
 	);
 
 	foreach ( $areas as $id => $name ) {
@@ -144,7 +155,7 @@ function baha_footer_widgets() {
 		);
 	}
 }
-add_action( 'widgets_init', 'baha_footer_widgets' );
+add_action( 'widgets_init', 'baha_register_widget_areas' );
 
 function baha_latest_posts_shortcode() {
 	ob_start();

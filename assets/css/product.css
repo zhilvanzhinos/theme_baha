@@ -1,0 +1,230 @@
+body.single-product {
+    background: #fcfafc;
+    color: #302638;
+    font-family: Vazirmatn, Tahoma, sans-serif;
+}
+.baha-single-product {
+    --product-line: #e9e0eb;
+    --product-muted: #675a70;
+    --product-surface: #f7f2f7;
+    padding-block-start: clamp(1.05rem, 3vw, 2.5rem);
+}
+.baha-single-product .woocommerce-breadcrumb { margin-bottom: 1.15rem; color: var(--product-muted); }
+.baha-single-product > .type-product {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, .87fr) minmax(0, 1.73fr);
+    gap: clamp(.85rem, 1.75vw, 1.5rem);
+    align-items: start;
+}
+.baha-single-product > .type-product > :is(.woocommerce-tabs, .baha-product-services, .upsells, .related) { grid-column: 1 / -1; }
+.baha-single-product > .type-product > .onsale {
+    inset: 1rem 1rem auto auto;
+    margin: 0;
+    min-height: 0;
+    padding: .3rem .7rem;
+    border-radius: 2rem;
+    background: var(--baha-button-secondary-background);
+    color: var(--baha-button-secondary-text);
+    line-height: 1.5;
+}
+.woocommerce #content.baha-single-product div.product div.images,
+.woocommerce #content.baha-single-product div.product div.summary {
+    float: none;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+.baha-single-product .woocommerce-product-gallery {
+    padding: .7rem;
+    border: 1px solid var(--product-line);
+    border-radius: 1.4rem;
+    background: #fff;
+}
+.woocommerce #content.baha-single-product div.product div.images .woocommerce-product-gallery__trigger {
+    top: 1rem;
+    inset-inline-start: auto;
+    inset-inline-end: 1rem;
+}
+.baha-single-product .woocommerce-product-gallery__image a { display: block; }
+.baha-single-product .woocommerce-product-gallery__image > a > img {
+    width: 100%;
+    max-height: 31rem;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    border-radius: .9rem;
+    background: var(--product-surface);
+}
+.baha-single-product .flex-control-thumbs { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: .55rem; }
+.woocommerce .baha-single-product div.product div.images .flex-control-thumbs li { float: none; width: min(20%, 4.25rem); }
+.baha-single-product .flex-control-thumbs img { border-radius: .45rem; }
+.baha-single-product .summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1.21fr) minmax(0, .87fr);
+    align-items: start;
+    gap: .85rem;
+    padding: .85rem;
+    border-radius: 1.4rem;
+    background: var(--product-surface);
+}
+.baha-product-details, .baha-product-purchase {
+    min-width: 0;
+    padding: clamp(1rem, 2.3vw, 1.55rem);
+    border: 1px solid var(--product-line);
+    border-radius: 1.05rem;
+    background: white;
+}
+.baha-single-product .product_title { margin: 0 0 .65rem; font-size: clamp(1.46rem, 2.7vw, 2.26rem); line-height: 1.35; }
+.baha-product-details .woocommerce-product-details__short-description { margin: .85rem 0; color: var(--product-muted); }
+.baha-product-details .product_meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .85rem;
+    margin-top: 1rem;
+    color: var(--product-muted);
+    font-size: .82rem;
+}
+.baha-product-features h2, .baha-product-purchase h2 { margin: 0 0 .75rem; font-size: 1.06rem; }
+.baha-product-features dl { display: grid; gap: .35rem; margin: 0; }
+.baha-product-features dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: .4rem;
+    padding: .36rem .65rem;
+    border-radius: .48rem;
+    background: var(--product-surface);
+    font-size: .88rem;
+}
+.baha-product-features dt { color: var(--product-muted); }
+.baha-product-features dd { margin: 0; font-weight: 630; }
+.baha-product-purchase h2 { padding-bottom: .65rem; border-bottom: 1px solid var(--product-line); }
+.baha-product-vendor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .35rem;
+    margin: .65rem 0;
+    padding: .55rem .65rem;
+    border-radius: .55rem;
+    background: var(--product-surface);
+    font-size: .86rem;
+}
+.baha-product-vendor a { font-weight: 720; }
+.woocommerce .baha-single-product div.product .baha-product-purchase .price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .2rem .55rem;
+    margin: .75rem 0;
+    color: var(--baha-button-primary-background);
+    font-size: 1.27rem;
+    font-weight: 800;
+}
+.woocommerce .baha-single-product div.product .baha-product-purchase .price del { color: var(--product-muted); font-size: .86rem; }
+.baha-product-purchase .price ins { text-decoration: none; }
+.woocommerce .baha-single-product div.product form.cart { margin: 0; }
+.baha-product-purchase form.cart:not(.variations_form),
+.baha-product-purchase .woocommerce-variation-add-to-cart {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: .5rem;
+}
+.woocommerce .baha-single-product div.product form.cart div.quantity { margin: 0; }
+.baha-single-product .quantity input,
+.baha-single-product form.variations_form select {
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding: .4rem;
+    border: 1px solid var(--product-line);
+    border-radius: .55rem;
+    background: var(--product-surface);
+    color: #302638;
+    font: inherit;
+}
+.woocommerce .baha-single-product div.product form.cart .button {
+    flex: 1 1 8rem;
+    float: none;
+    min-height: 2.75rem;
+    border-radius: .75rem;
+    line-height: 1.5;
+}
+.baha-product-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    align-items: center;
+    gap: .85rem 1.1rem;
+    padding: .9rem .65rem;
+    text-align: center;
+}
+.baha-product-services img { display: block; width: 2.5rem; height: auto; margin: 0 auto .45rem; }
+.baha-product-services svg {
+    display: inline-block;
+    box-sizing: content-box;
+    padding: .5rem;
+    border-radius: .75rem;
+    background: var(--product-surface);
+    color: var(--baha-button-secondary-text);
+}
+.baha-product-services p { margin: .35rem 0; }
+.baha-single-product .woocommerce-tabs {
+    min-width: 0;
+    padding: clamp(.85rem, 2.5vw, 1.6rem);
+    border: 1px solid var(--product-line);
+    border-radius: 1.3rem;
+    background: white;
+}
+.woocommerce .baha-single-product div.product .woocommerce-tabs ul.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin: 0 0 1rem;
+    padding: 0 0 .75rem;
+    border-bottom: 1px solid var(--product-line);
+}
+.woocommerce .baha-single-product div.product .woocommerce-tabs ul.tabs::before,
+.woocommerce .baha-single-product div.product .woocommerce-tabs ul.tabs li::before,
+.woocommerce .baha-single-product div.product .woocommerce-tabs ul.tabs li::after { display: none; }
+.woocommerce .baha-single-product div.product .woocommerce-tabs ul.tabs li {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: .7rem;
+    background: var(--product-surface);
+}
+.woocommerce .baha-single-product div.product .woocommerce-tabs ul.tabs li a {
+    padding: .55rem .8rem;
+    color: #49364f;
+}
+.woocommerce .baha-single-product div.product .woocommerce-tabs ul.tabs li.active {
+    background: var(--baha-button-secondary-background);
+}
+.woocommerce .baha-single-product div.product .woocommerce-tabs ul.tabs li.active a {
+    color: var(--baha-button-secondary-text);
+}
+.woocommerce .baha-single-product div.product .woocommerce-tabs .panel { margin-bottom: 0; overflow-wrap: anywhere; }
+.baha-single-product .related > h2, .baha-single-product .woocommerce-tabs h2 { margin-top: 0; font-size: 1.21rem; }
+@media (max-width: 66rem) {
+    .baha-single-product .summary { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 46rem) {
+    .baha-single-product > .type-product { grid-template-columns: minmax(0, 1fr); }
+    .baha-single-product .woocommerce-product-gallery__image > a > img { max-height: 25rem; }
+}
+
+
+.baha-single-product .related ul.products,
+.baha-single-product .upsells ul.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
+}
+.baha-single-product :is(.related, .upsells) ul.products::before,
+.baha-single-product :is(.related, .upsells) ul.products::after { display: none; }
+.woocommerce #content.baha-single-product :is(.related, .upsells) ul.products li.product {
+    width: 100%;
+    max-width: 20rem;
+    margin: 0;
+    float: none;
+}
+.baha-single-product :is(.related, .upsells) ul.products li.product img { border-radius: .75rem; }
