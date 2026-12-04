@@ -43,7 +43,21 @@ PY
     echo "Installed fa_IR language pack for $type $version."
 }
 
+languages=/var/www/html/wp-content/languages
 failed=0
-install_pack core "$core" /var/www/html/wp-content/languages || failed=1
-install_pack plugins "$woo" /var/www/html/wp-content/languages/plugins || failed=1
+if docker exec baha-wp test -f "$languages/fa_IR.mo" || install_pack core "$core" "$languages"; then
+    docker exec -u www-data baha-wp php -r '
+        require "/var/www/html/wp-load.php";
+        update_option( "WPLANG", "fa_IR" );
+        if ( "fa_IR" !== get_option( "WPLANG" ) ) {
+            exit( 1 );
+        }
+    ' || failed=1
+else
+    failed=1
+fi
+
+if ! docker exec baha-wp test -f "$languages/plugins/woocommerce-fa_IR.mo"; then
+    install_pack plugins "$woo" "$languages/plugins" || failed=1
+fi
 exit "$failed"
