@@ -1,0 +1,61 @@
+/*
+Theme Name: باها
+Theme URI: https://github.com/zhilvanzhinos/theme_baha
+Description: قالب فارسی فروشگاه پوشاک با پشتیبانی از WooCommerce
+Version: 1.0.0
+Requires at least: 6.6
+Requires PHP: 7.4
+Text Domain: theme_baha
+Update URI: https://github.com/zhilvanzhinos/theme_baha
+License: GPL-2.0-or-later
+*/
+
+:root {
+    --paper: #fbf7f0;
+    --ink: #29211e;
+    --muted: #685952;
+    --accent: #762f36;
+    --line: #dfd4ca;
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.8 Tahoma, Arial, sans-serif; }
+a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+img { max-width: 100%; height: auto; }
+.screen-reader-text { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.screen-reader-text:focus { z-index: 20; inset: .5rem auto auto .5rem; width: auto; height: auto; margin: 0; padding: .5rem 1rem; clip-path: none; background: white; color: var(--ink); }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem 2rem; flex-wrap: wrap; padding: .85rem var(--gutter); border-bottom: 1px solid var(--line); }
+.site-header a, .site-footer a { text-decoration: none; }
+.site-header a:hover, .site-footer a:hover { text-decoration: underline; }
+.brand { font-size: 1.65rem; font-weight: bold; color: var(--accent); }
+.custom-logo { display: block; width: auto; max-width: 140px; max-height: 52px; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; padding: 0; margin: 0; list-style: none; }
+.site-nav .sub-menu { padding-inline-start: .8rem; }
+.header-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(30rem, 65vw, 47rem); padding: 3rem var(--gutter); overflow: hidden; color: white; background: #482c27; }
+.hero img, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero img { z-index: -2; object-fit: cover; object-position: 35% center; }
+.hero::after { content: ''; z-index: -1; background: linear-gradient(90deg, transparent 10%, rgba(35, 18, 14, .3) 50%, rgba(35, 18, 14, .86)); }
+.hero-content { max-width: 33rem; }
+.hero h1 { font-size: clamp(2.65rem, 7vw, 5.75rem); line-height: 1.25; margin: 0 0 1rem; }
+.hero p { font-size: clamp(1rem, 2vw, 1.2rem); margin: 0 0 1.75rem; }
+.baha-button { display: inline-block; padding: .7rem 1.4rem; border: 1px solid currentColor; background: var(--accent); color: white; text-decoration: none; }
+.hero .baha-button { background: var(--paper); color: var(--ink); }
+.baha-button:hover { text-decoration: underline; }
+.site-content, .collection { width: min(100%, 96rem); margin-inline: auto; padding: clamp(2rem, 6vw, 5rem) var(--gutter); }
+.site-content { min-height: 45vh; overflow-wrap: anywhere; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.section-heading h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.5rem); }
+.entry + .entry { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.site-footer { padding: 2rem var(--gutter); border-top: 1px solid var(--line); color: var(--muted); }
+.woocommerce ul.products li.product a img { aspect-ratio: 4 / 5; object-fit: cover; background: #ede3d9; }
+.woocommerce ul.products li.product .price { color: var(--accent); }
+.woocommerce a.button.alt, .woocommerce button.button.alt, .woocommerce input.button.alt { background-color: var(--accent); }
+@media (max-width: 42rem) {
+    .site-nav { order: 3; width: 100%; padding-top: .55rem; border-top: 1px solid var(--line); }
+    .hero { align-items: end; }
+    .hero img { object-position: 25% center; }
+    .hero::after { background: linear-gradient(0deg, rgba(35, 18, 14, .95), rgba(35, 18, 14, .12) 85%); }
+}
