@@ -267,3 +267,10 @@ body.home {
     .journal-grid { grid-template-columns: 1fr; }
     .journal-copy { min-height: 10.5rem; }
 }
+
+@media (max-width: 46rem) {
+    .home-header { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .home-brand { min-width: 0; }
+    .home-brand a { font-size: clamp(1rem, 4vw, 1.3rem); overflow-wrap: anywhere; }
+    .home-tools form { flex-basis: 5rem; }
+}
