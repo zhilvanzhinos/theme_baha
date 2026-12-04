@@ -124,9 +124,11 @@ function baha_catalog_categories() {
 function baha_footer_widgets() {
 	$areas = array(
 		'baha-footer-contact'    => __( 'پابرگ · نوار تماس و شبکه‌های اجتماعی', 'theme_baha' ),
+		'baha-footer-about'      => __( 'پابرگ · معرفی فروشگاه (راست)', 'theme_baha' ),
 		'baha-footer-links'      => __( 'پابرگ · دسترسی سریع', 'theme_baha' ),
 		'baha-footer-categories' => __( 'پابرگ · دسته‌بندی‌ها', 'theme_baha' ),
 		'baha-footer-help'       => __( 'پابرگ · خدمات مشتریان', 'theme_baha' ),
+		'baha-footer-licenses'  => __( 'پابرگ · مجوزها (چپ)', 'theme_baha' ),
 	);
 
 	foreach ( $areas as $id => $name ) {

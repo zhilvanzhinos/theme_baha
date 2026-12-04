@@ -2,7 +2,7 @@
 Theme Name: بها
 Theme URI: https://github.com/zhilvanzhinos/theme_baha
 Description: قالب فارسی فروشگاه پوشاک با پشتیبانی از WooCommerce
-Version: 1.0.8
+Version: 1.0.9
 Requires at least: 6.6
 Requires PHP: 7.4
 Text Domain: theme_baha
@@ -41,15 +41,22 @@ img { max-width: 100%; height: auto; }
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #f5dce7;
-    color: #713e63;
+    background: var(--baha-button-secondary-background);
+    color: var(--baha-button-secondary-text);
 }
 .site-content { width: min(100%, 96rem); margin-inline: auto; padding: clamp(2rem, 6vw, 5rem) var(--gutter); }
 .site-content { min-height: 45vh; overflow-wrap: anywhere; }
 .entry + .entry { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
 .woocommerce ul.products li.product a img { aspect-ratio: 4 / 5; object-fit: cover; background: #ede3d9; }
 .woocommerce ul.products li.product .price { color: var(--accent); }
-.woocommerce a.button.alt, .woocommerce button.button.alt, .woocommerce input.button.alt { background-color: var(--accent); }
+.woocommerce :is(a, button, input).button:not(.disabled):not(:disabled),
+.woocommerce :is(a, button, input).button.alt:not(.disabled):not(:disabled),
+.wc-block-components-button:not(.is-link):not(:disabled) {
+    background-color: var(--baha-button-primary-background);
+    color: var(--baha-button-primary-text);
+}
+.woocommerce :is(a, button, input).button:not(.disabled):not(:disabled):hover,
+.wc-block-components-button:not(.is-link):not(:disabled):hover { filter: brightness(.92); }
 @media (max-width: 42rem) {
     .site-nav { order: 3; width: 100%; padding-top: .55rem; border-top: 1px solid var(--line); }
 }
@@ -78,9 +85,16 @@ img { max-width: 100%; height: auto; }
 .footer-contact :where(p, ul) { margin-block: .35rem; }
 .footer-columns {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
     gap: 1.35rem 2rem;
     padding: clamp(1.35rem, 4vw, 2.65rem) clamp(.15rem, 2.5vw, 1.65rem) 0;
+}
+.footer-about p { margin: 0 0 .45rem; }
+.footer-about-name { font-weight: 700; }
+.footer-licenses { justify-self: end; width: min(100%, 12rem); }
+.footer-licenses img { max-width: 100%; }
+@media (max-width: 41rem) {
+    .footer-licenses { justify-self: start; width: auto; }
 }
 .footer-widget + .footer-widget { margin-top: 1rem; }
 .footer-widget-title { font-size: 1.05rem; color: #332638; margin: 0 0 .65rem; }

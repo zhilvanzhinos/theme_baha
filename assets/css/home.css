@@ -77,8 +77,8 @@ body.home {
     border-inline-start: 0;
     border-start-end-radius: 2rem;
     border-end-end-radius: 2rem;
-    background: #f5edf8;
-    color: var(--home-purple);
+    background: var(--baha-button-secondary-background);
+    color: var(--baha-button-secondary-text);
     font: inherit;
     font-size: .78rem;
     cursor: pointer;
@@ -110,8 +110,8 @@ body.home {
 .hero-description { max-width: 30rem; margin: 0; color: var(--home-muted); font-size: clamp(1rem, 1.45vw, 1.15rem); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.65rem; }
 .home-pill { display: inline-flex; gap: .7rem; align-items: center; padding: .65rem 1.3rem; border-radius: 999px; font-weight: 730; text-decoration: none; }
-.home-pill-primary { background: var(--home-purple); color: white; }
-.home-pill-secondary { background: var(--home-pink); color: #633b5d; }
+.home-pill-primary { background: var(--baha-button-primary-background); color: var(--baha-button-primary-text); }
+.home-pill-secondary { background: var(--baha-button-secondary-background); color: var(--baha-button-secondary-text); }
 .home-pill:hover { text-decoration: underline; }
 .home-hero-media { position: relative; }
 .home-hero-media img {
@@ -181,7 +181,7 @@ body.home {
 }
 .baha-home .woocommerce ul.products li.product a img { margin-bottom: .45rem; border-radius: .8rem; }
 .baha-home .woocommerce ul.products li.product .price { color: #6d3b70; }
-.baha-home .woocommerce ul.products li.product .button { border-radius: 2rem; background: var(--home-lilac); color: var(--home-purple); line-height: 1.45; }
+.baha-home .woocommerce ul.products li.product .button { border-radius: 2rem; line-height: 1.45; }
 .baha-home .woocommerce span.onsale { background: var(--home-purple); }
 @media (max-width: 60rem) {
     .home-header { grid-template-columns: auto minmax(0, 1fr); gap: .7rem 1rem; padding-block: .85rem; }
@@ -243,8 +243,8 @@ body.home {
     width: fit-content;
     padding: .35rem .75rem;
     border-radius: 2rem;
-    background: white;
-    color: var(--home-purple);
+    background: var(--baha-button-secondary-background);
+    color: var(--baha-button-secondary-text);
     font-size: .86rem;
     font-weight: 720;
 }
@@ -269,4 +269,17 @@ body.home {
     .home-header:has(.home-nav) {
         grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     }
+}
+
+
+.baha-home.baha-elementor .elementor-element.baha-el-button-primary .elementor-button {
+    background-color: var(--baha-button-primary-background);
+    color: var(--baha-button-primary-text);
+}
+.baha-home.baha-elementor .elementor-element.baha-el-button-secondary .elementor-button {
+    background-color: var(--baha-button-secondary-background);
+    color: var(--baha-button-secondary-text);
+}
+.baha-home.baha-elementor .elementor-element:is(.baha-el-button-primary, .baha-el-button-secondary) .elementor-button:hover {
+    filter: brightness(.92);
 }

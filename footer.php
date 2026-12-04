@@ -18,6 +18,19 @@ $privacy    = get_privacy_policy_url();
 		<?php endif; ?>
 	</div>
 	<div class="footer-columns">
+		<div class="footer-column footer-about">
+			<?php if ( is_active_sidebar( 'baha-footer-about' ) ) : ?>
+				<?php dynamic_sidebar( 'baha-footer-about' ); ?>
+			<?php else : ?>
+				<h2 class="footer-widget-title"><?php esc_html_e( 'معرفی فروشگاه', 'theme_baha' ); ?></h2>
+				<p class="footer-about-name"><?php bloginfo( 'name' ); ?></p>
+				<?php if ( get_bloginfo( 'description' ) ) : ?>
+					<p><?php bloginfo( 'description' ); ?></p>
+				<?php else : ?>
+					<p><?php esc_html_e( 'پارچهٔ مجلسی، حریر، روسری، پوشاک فرم‌دهنده و لباس بچه‌گانه.', 'theme_baha' ); ?></p>
+				<?php endif; ?>
+			<?php endif; ?>
+		</div>
 		<div class="footer-column">
 			<?php if ( is_active_sidebar( 'baha-footer-links' ) ) : ?>
 				<?php dynamic_sidebar( 'baha-footer-links' ); ?>
@@ -67,6 +80,12 @@ $privacy    = get_privacy_policy_url();
 						<?php endif; ?>
 					</ul>
 				<?php endif; ?>
+			</div>
+		<?php endif; ?>
+		<?php if ( is_active_sidebar( 'baha-footer-licenses' ) ) : ?>
+			<div class="footer-column footer-licenses">
+				<h2 class="footer-widget-title"><?php esc_html_e( 'مجوزها', 'theme_baha' ); ?></h2>
+				<?php dynamic_sidebar( 'baha-footer-licenses' ); ?>
 			</div>
 		<?php endif; ?>
 	</div>
