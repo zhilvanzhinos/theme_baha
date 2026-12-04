@@ -11,7 +11,14 @@
 		<?php endif; ?>
 	</div>
 	<div class="home-hero-media">
-		<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/collection.webp' ) ); ?>" width="1440" height="960" alt="<?php esc_attr_e( 'کت زنانهٔ یاسی همراه با شلوار کرم و کیف زرشکی', 'theme_baha' ); ?>" fetchpriority="high">
+		<img
+			src="<?php echo esc_url( get_theme_file_uri( 'assets/images/collection.webp' ) ); ?>"
+			srcset="<?php echo esc_url( get_theme_file_uri( 'assets/images/collection-560.webp' ) ); ?> 560w, <?php echo esc_url( get_theme_file_uri( 'assets/images/collection-960.webp' ) ); ?> 960w, <?php echo esc_url( get_theme_file_uri( 'assets/images/collection.webp' ) ); ?> 1440w"
+			sizes="(max-width: 44rem) min(80vw, 27rem), min(43vw, 40rem)"
+			width="1440" height="960"
+			alt="<?php esc_attr_e( 'کت زنانهٔ یاسی همراه با شلوار کرم و کیف زرشکی', 'theme_baha' ); ?>"
+			fetchpriority="high"
+		>
 		<span class="hero-sparkle hero-sparkle-top" aria-hidden="true">✦</span>
 		<span class="hero-sparkle hero-sparkle-bottom" aria-hidden="true">✧</span>
 	</div>

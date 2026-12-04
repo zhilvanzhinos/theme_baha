@@ -14,9 +14,24 @@ $categories = get_terms(
 if ( is_wp_error( $categories ) || ! $categories ) {
 	return;
 }
+$icons = array(
+	'evening'          => 'evening',
+	'پارچه مجلسی'      => 'evening',
+	'پارچهٔ مجلسی'     => 'evening',
+	'chiffon'          => 'chiffon',
+	'حریر'             => 'chiffon',
+	'scarf'            => 'scarf',
+	'روسری'            => 'scarf',
+	'shapewear'        => 'shapewear',
+	'گن فرم‌دهنده باسن و هیپ‌دیپ' => 'shapewear',
+	'گن فرم‌دهندهٔ باسن و هیپ‌دیپ' => 'shapewear',
+	'kids'             => 'kids',
+	'لباس بچه‌گانه'    => 'kids',
+);
+$heading_id = wp_unique_id( 'baha-category-title-' );
 ?>
-<section class="home-categories" aria-labelledby="category-title">
-	<h2 id="category-title" class="home-section-title"><?php esc_html_e( 'خرید بر اساس دسته‌بندی', 'theme_baha' ); ?></h2>
+<section class="home-categories" aria-labelledby="<?php echo esc_attr( $heading_id ); ?>">
+	<h2 id="<?php echo esc_attr( $heading_id ); ?>" class="home-section-title"><?php esc_html_e( 'خرید بر اساس دسته‌بندی', 'theme_baha' ); ?></h2>
 	<ul class="category-grid">
 		<?php foreach ( $categories as $category ) : ?>
 			<?php
@@ -24,17 +39,12 @@ if ( is_wp_error( $categories ) || ! $categories ) {
 			if ( is_wp_error( $link ) ) {
 				continue;
 			}
-			$image = (int) get_term_meta( $category->term_id, 'thumbnail_id', true );
+			$icon = $icons[ urldecode( $category->slug ) ] ?? $icons[ $category->name ] ?? 'default';
 			?>
 			<li>
 				<a class="category-card" href="<?php echo esc_url( $link ); ?>">
-					<?php if ( $image ) : ?>
-						<?php echo wp_get_attachment_image( $image, 'thumbnail', false, array( 'alt' => '', 'loading' => 'lazy' ) ); ?>
-					<?php else : ?>
-						<span class="category-mark" aria-hidden="true">✦</span>
-					<?php endif; ?>
+					<img class="category-icon" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/categories/' . $icon . '.svg' ) ); ?>" width="64" height="64" alt="">
 					<span><?php echo esc_html( $category->name ); ?></span>
-					<span class="category-arrow" aria-hidden="true">←</span>
 				</a>
 			</li>
 		<?php endforeach; ?>

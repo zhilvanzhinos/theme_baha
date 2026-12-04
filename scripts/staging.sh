@@ -70,6 +70,7 @@ if ( ! is_blog_installed() ) {
 }
 update_option( 'siteurl', $url );
 update_option( 'home', $url );
+update_option( 'WPLANG', 'fa_IR' );
 update_option( 'woocommerce_coming_soon', 'no' );
 switch_theme( 'theme_baha' );
 if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
@@ -83,5 +84,8 @@ if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
     }
 }
 PHP
+if ! docker exec baha-wp sh -c 'test -f /var/www/html/wp-content/languages/fa_IR.mo && test -f /var/www/html/wp-content/languages/plugins/woocommerce-fa_IR.mo'; then
+    bash "$root/scripts/staging-persian.sh" || echo 'Persian packages are pending. See README.md for the required WordPress.org access.' >&2
+fi
 echo "WordPress: $url"
 echo "Local admin: baha-admin. Password file: $state/password"

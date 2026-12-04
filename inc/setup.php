@@ -46,3 +46,58 @@ function baha_woocommerce_open() {
 function baha_woocommerce_close() {
 	echo '</main>';
 }
+
+/** Render the same category section in Elementor's Shortcode widget. */
+function baha_product_categories_shortcode() {
+	ob_start();
+	get_template_part( 'template-parts/product-categories' );
+	return ob_get_clean();
+}
+add_shortcode( 'baha_product_categories', 'baha_product_categories_shortcode' );
+
+/** Supply a homepage description when a dedicated SEO plugin is absent. */
+function baha_home_meta_description() {
+	if ( ! is_front_page()
+		|| defined( 'WPSEO_VERSION' )
+		|| defined( 'RANK_MATH_VERSION' )
+		|| defined( 'AIOSEO_VERSION' )
+		|| defined( 'SEOPRESS_VERSION' )
+		|| defined( 'THE_SEO_FRAMEWORK_VERSION' ) ) {
+		return;
+	}
+
+	$page = is_page() ? get_queried_object() : null;
+	$description = $page instanceof WP_Post ? $page->post_excerpt : '';
+	if ( '' === trim( $description ) ) {
+		$description = __( 'فروشگاه باها برای خرید پارچهٔ مجلسی، حریر، روسری، گن فرم‌دهندهٔ باسن و هیپ‌دیپ و پوشاک بچه‌گانه.', 'theme_baha' );
+	}
+
+	$description = trim( wp_strip_all_tags( (string) apply_filters( 'baha_home_meta_description', $description ), true ) );
+	if ( '' !== $description ) {
+		printf( "<meta name=\"description\" content=\"%s\">\n", esc_attr( $description ) );
+	}
+}
+add_action( 'wp_head', 'baha_home_meta_description' );
+
+/** Localize purchase buttons while preserving links to product options or external shops. */
+function baha_shop_add_to_cart_text( $text, $product ) {
+	if ( $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ) {
+		return __( 'افزودن به سبد خرید', 'theme_baha' );
+	}
+	return $text;
+}
+add_filter( 'woocommerce_product_add_to_cart_text', 'baha_shop_add_to_cart_text', 10, 2 );
+
+function baha_product_add_to_cart_text( $text, $product ) {
+	return $product->is_type( 'external' ) ? $text : __( 'افزودن به سبد خرید', 'theme_baha' );
+}
+add_filter( 'woocommerce_product_single_add_to_cart_text', 'baha_product_add_to_cart_text', 10, 2 );
+
+function baha_shop_add_to_cart_description( $text, $product ) {
+	if ( $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ) {
+		/* translators: %s: Product name. */
+		return sprintf( __( 'افزودن به سبد خرید: %s', 'theme_baha' ), $product->get_name() );
+	}
+	return $text;
+}
+add_filter( 'woocommerce_product_add_to_cart_description', 'baha_shop_add_to_cart_description', 10, 2 );

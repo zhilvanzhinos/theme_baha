@@ -326,55 +326,18 @@
           "isLinked": true,
           "size": 18
         },
-        "_css_classes": "baha-el-categories",
-        "padding": {
-          "unit": "px",
-          "top": "40",
-          "right": "0",
-          "bottom": "0",
-          "left": "0",
-          "isLinked": false
-        }
+        "_css_classes": "baha-el-categories"
       },
       "elements": [
-        {
-          "id": "000000c",
-          "elType": "widget",
-          "isInner": false,
-          "settings": {
-            "title": "خرید بر اساس دسته‌بندی",
-            "header_size": "h2",
-            "title_color": "#292136",
-            "typography_typography": "custom",
-            "typography_font_weight": "850",
-            "typography_font_size": {
-              "unit": "px",
-              "size": 32,
-              "sizes": []
-            },
-            "typography_font_size_mobile": {
-              "unit": "px",
-              "size": 24,
-              "sizes": []
-            },
-            "_css_classes": "baha-el-heading"
-          },
-          "elements": [],
-          "widgetType": "heading"
-        },
         {
           "id": "000000b",
           "elType": "widget",
           "isInner": false,
           "settings": {
-            "columns": "5",
-            "number": "5",
-            "hide_empty": "yes",
-            "source": "by_parent",
-            "parent": "0"
+            "shortcode": "[baha_product_categories]"
           },
           "elements": [],
-          "widgetType": "woocommerce-product-categories"
+          "widgetType": "shortcode"
         }
       ]
     },
