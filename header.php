@@ -8,6 +8,9 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="screen-reader-text" href="#content"><?php esc_html_e( 'رفتن به محتوا', 'theme_baha' ); ?></a>
+<?php if ( is_front_page() ) : ?>
+	<?php get_template_part( 'template-parts/home-header' ); ?>
+<?php else : ?>
 <header class="site-header">
 	<?php if ( has_custom_logo() ) : ?>
 		<?php the_custom_logo(); ?>
@@ -33,3 +36,4 @@
 		</div>
 	<?php endif; ?>
 </header>
+<?php endif; ?>

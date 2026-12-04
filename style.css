@@ -2,7 +2,7 @@
 Theme Name: باها
 Theme URI: https://github.com/zhilvanzhinos/theme_baha
 Description: قالب فارسی فروشگاه پوشاک با پشتیبانی از WooCommerce
-Version: 1.0.0
+Version: 1.0.1
 Requires at least: 6.6
 Requires PHP: 7.4
 Text Domain: theme_baha
@@ -34,20 +34,8 @@ img { max-width: 100%; height: auto; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; padding: 0; margin: 0; list-style: none; }
 .site-nav .sub-menu { padding-inline-start: .8rem; }
 .header-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
-.hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(30rem, 65vw, 47rem); padding: 3rem var(--gutter); overflow: hidden; color: white; background: #482c27; }
-.hero img, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero img { z-index: -2; object-fit: cover; object-position: 35% center; }
-.hero::after { content: ''; z-index: -1; background: linear-gradient(90deg, transparent 10%, rgba(35, 18, 14, .3) 50%, rgba(35, 18, 14, .86)); }
-.hero-content { max-width: 33rem; }
-.hero h1 { font-size: clamp(2.65rem, 7vw, 5.75rem); line-height: 1.25; margin: 0 0 1rem; }
-.hero p { font-size: clamp(1rem, 2vw, 1.2rem); margin: 0 0 1.75rem; }
-.baha-button { display: inline-block; padding: .7rem 1.4rem; border: 1px solid currentColor; background: var(--accent); color: white; text-decoration: none; }
-.hero .baha-button { background: var(--paper); color: var(--ink); }
-.baha-button:hover { text-decoration: underline; }
-.site-content, .collection { width: min(100%, 96rem); margin-inline: auto; padding: clamp(2rem, 6vw, 5rem) var(--gutter); }
+.site-content { width: min(100%, 96rem); margin-inline: auto; padding: clamp(2rem, 6vw, 5rem) var(--gutter); }
 .site-content { min-height: 45vh; overflow-wrap: anywhere; }
-.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-.section-heading h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.5rem); }
 .entry + .entry { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
 .site-footer { padding: 2rem var(--gutter); border-top: 1px solid var(--line); color: var(--muted); }
 .woocommerce ul.products li.product a img { aspect-ratio: 4 / 5; object-fit: cover; background: #ede3d9; }
@@ -55,7 +43,4 @@ img { max-width: 100%; height: auto; }
 .woocommerce a.button.alt, .woocommerce button.button.alt, .woocommerce input.button.alt { background-color: var(--accent); }
 @media (max-width: 42rem) {
     .site-nav { order: 3; width: 100%; padding-top: .55rem; border-top: 1px solid var(--line); }
-    .hero { align-items: end; }
-    .hero img { object-position: 25% center; }
-    .hero::after { background: linear-gradient(0deg, rgba(35, 18, 14, .95), rgba(35, 18, 14, .12) 85%); }
 }

@@ -19,7 +19,14 @@ function baha_setup() {
 add_action( 'after_setup_theme', 'baha_setup' );
 
 function baha_styles() {
-	wp_enqueue_style( 'baha', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+	$version = wp_get_theme( get_template() )->get( 'Version' );
+	wp_enqueue_style( 'baha', get_template_directory_uri() . '/style.css', array(), $version );
+	if ( is_child_theme() ) {
+		wp_enqueue_style( 'baha-child', get_stylesheet_uri(), array( 'baha' ), wp_get_theme()->get( 'Version' ) );
+	}
+	if ( is_front_page() ) {
+		wp_enqueue_style( 'baha-home', get_theme_file_uri( 'assets/css/home.css' ), array( 'baha' ), $version );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'baha_styles' );
 
