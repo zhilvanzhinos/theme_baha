@@ -2,7 +2,7 @@
 Theme Name: بها
 Theme URI: https://github.com/zhilvanzhinos/theme_baha
 Description: قالب فارسی فروشگاه پوشاک با پشتیبانی از WooCommerce
-Version: 1.0.7
+Version: 1.0.8
 Requires at least: 6.6
 Requires PHP: 7.4
 Text Domain: theme_baha
@@ -33,7 +33,17 @@ img { max-width: 100%; height: auto; }
 .custom-logo { display: block; width: auto; max-width: 140px; max-height: 52px; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; padding: 0; margin: 0; list-style: none; }
 .site-nav .sub-menu { padding-inline-start: .8rem; }
-.header-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.header-cart {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f5dce7;
+    color: #713e63;
+}
 .site-content { width: min(100%, 96rem); margin-inline: auto; padding: clamp(2rem, 6vw, 5rem) var(--gutter); }
 .site-content { min-height: 45vh; overflow-wrap: anywhere; }
 .entry + .entry { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }

@@ -173,3 +173,31 @@ function baha_offer_catalog_title( $title ) {
 	return baha_is_offer_catalog() ? __( 'پیشنهاد ویژه', 'theme_baha' ) : $title;
 }
 add_filter( 'woocommerce_page_title', 'baha_offer_catalog_title' );
+
+/** Keep the three storefront shortcuts out of the header's primary menu. */
+function baha_header_menu_items( $items, $args ) {
+	if ( 'primary' !== ( $args->theme_location ?? '' ) ) {
+		return $items;
+	}
+
+	$urls = array( home_url( '/' ) );
+	if ( function_exists( 'wc_get_page_permalink' ) ) {
+		$urls[] = wc_get_page_permalink( 'shop' );
+		$urls[] = get_post_type_archive_link( 'product' );
+	}
+	if ( get_option( 'page_for_posts' ) ) {
+		$urls[] = get_permalink( (int) get_option( 'page_for_posts' ) );
+	}
+
+	$paths = array_map( 'untrailingslashit', array_filter( $urls ) );
+	$labels = array( __( 'خانه', 'theme_baha' ), __( 'فروشگاه', 'theme_baha' ), __( 'مجله', 'theme_baha' ) );
+
+	return array_filter(
+		$items,
+		static function ( $item ) use ( $paths, $labels ) {
+			return ! in_array( untrailingslashit( $item->url ), $paths, true )
+				&& ! in_array( trim( wp_strip_all_tags( $item->title ) ), $labels, true );
+		}
+	);
+}
+add_filter( 'wp_nav_menu_objects', 'baha_header_menu_items', 10, 2 );
